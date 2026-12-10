@@ -151,11 +151,37 @@ function begin(){
   setTimeout(()=>{document.body.classList.add('go');setTimeout(look,t*1800)},t*(450+words.length*520+300));
 }
 
+/* a soft music-box version of the carol, synthesized in the browser (no audio file) */
+function playTune(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    const ctx=new AC();if(ctx.resume)ctx.resume();
+    const F={D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25},q=.5,e=.25;
+    const seq=[['D4',q],['G4',q],['G4',e],['A4',e],['G4',e],['Fs4',e],['E4',q],['E4',q],['E4',q],
+      ['A4',q],['A4',e],['B4',e],['A4',e],['G4',e],['Fs4',q],['D4',q],['D4',q],
+      ['B4',q],['B4',e],['C5',e],['B4',e],['A4',e],['G4',q],['E4',q],['D4',e],['D4',e],
+      ['E4',q],['A4',q],['Fs4',q],['G4',q*3]];
+    const out=ctx.createGain();out.gain.value=.28;out.connect(ctx.destination);
+    let t=ctx.currentTime+.15;
+    for(const [n,d] of seq){
+      const end=t+Math.max(d*1.8,.7);
+      for(const [m,v] of [[1,.5],[2,.14]]){
+        const o=ctx.createOscillator(),g=ctx.createGain();
+        o.type='sine';o.frequency.value=F[n]*m;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);
+        g.gain.exponentialRampToValueAtTime(.0008,end);
+        o.connect(g);g.connect(out);o.start(t);o.stop(end+.05);
+      }
+      t+=d;
+    }
+  }catch(err){}
+}
+
 /* intro: tap the cake, candles light, then the card begins */
 const intro=document.getElementById('intro');
 document.getElementById('cakeBtn').addEventListener('click',()=>{
   if(intro.classList.contains('lit'))return;
-  intro.classList.add('lit');
+  intro.classList.add('lit');playTune();
   setTimeout(()=>{intro.classList.add('out');begin()},t*1700);
 },{once:true});
 </script>
