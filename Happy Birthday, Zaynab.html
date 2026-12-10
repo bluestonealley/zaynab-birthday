@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, Zaynab</title>
+<meta name="claude:search" content="A short, quiet birthday card. It opens on a cake with candles that you tap to light. Then the words Happy birthday, Zaynab appear one after another over an evening sky, then seven illustrated cats rise up behind a stone ledge and their eyes follow your finger or cursor. A small note from Beamlak sits on the wall below.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky1:#ffc9a8;--sky2:#ffeede;--ink:#2a1b3d;--orb:#fff7e6;--glow:rgba(255,190,140,.55);
+  --wall:#3b2a55;--wallLine:#56437a;--wallInk:#f6e9ff;--cat:#1f1530;--so:0;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(var(--sky1),var(--sky2) 70%);min-height:100%;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --sky1:#2a2170;--sky2:#c0658f;--ink:#fff1dc;--orb:#fff3d6;--glow:rgba(255,230,180,.35);
+  --wall:#1d1433;--wallLine:#33264f;--wallInk:#f3e6ff;--cat:#0d0a1a;--so:.85}}
+:root[data-theme="dark"]{--sky1:#2a2170;--sky2:#c0658f;--ink:#fff1dc;--orb:#fff3d6;--glow:rgba(255,230,180,.35);
+  --wall:#1d1433;--wallLine:#33264f;--wallInk:#f3e6ff;--cat:#0d0a1a;--so:.85}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative;
+  font-family:"Young Serif",Georgia,"Times New Roman",serif;color:var(--ink)}
+.sky{flex:1;display:flex;align-items:center;justify-content:center;padding:6vh 20px 2vh;position:relative}
+.orb{position:absolute;top:7vh;right:11vw;width:clamp(64px,13vw,130px);aspect-ratio:1;border-radius:50%;
+  background:var(--orb);box-shadow:0 0 60px 20px var(--glow)}
+#stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--orb);opacity:0;animation:tw 5s ease-in-out infinite}
+#stars{position:absolute;inset:0;opacity:var(--so);pointer-events:none}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+h1{margin:0;position:relative;text-align:center;font-weight:400;font-size:clamp(2.6rem,10.5vw,6.4rem);line-height:1.04;letter-spacing:-.01em}
+.w{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.w.in{opacity:1;transform:none}
+.row{display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,.6vw,8px);padding:0 8px;position:relative;z-index:1;margin-bottom:-2px}
+.cat{width:calc(clamp(42px,12.2vw,106px)*var(--s));flex:none;transform:translateY(112%);
+  transition:transform .95s cubic-bezier(.2,1.25,.35,1) var(--d)}
+.go .cat{transform:none}
+.cat svg{display:block;width:100%;height:auto;overflow:visible}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.p{fill:#140d20}
+.wall{position:relative;z-index:2;background:var(--wall);border-top:3px solid var(--wallLine);color:var(--wallInk);
+  text-align:center;padding:clamp(18px,4vh,34px) 20px calc(clamp(18px,4vh,34px) + env(safe-area-inset-bottom,0px));
+  font-size:clamp(.95rem,3.6vw,1.15rem);line-height:1.7;opacity:1}
+.wall p{margin:0;opacity:0;transition:opacity 1.2s}
+.wall p+p{margin-top:.2em;transition-delay:.5s}
+.go .wall p{opacity:.92}
+.names{display:flex;justify-content:center;gap:clamp(0px,.6vw,8px);margin-bottom:clamp(14px,3vh,26px)}
+.nm{flex:none;width:calc(clamp(42px,12.2vw,106px)*var(--s));display:flex;justify-content:center;white-space:nowrap;font-size:clamp(9px,2.5vw,13px);opacity:0;transition:opacity 1s 1.3s}
+.go .nm{opacity:.9}
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;background:linear-gradient(var(--sky1),var(--sky2) 70%);padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px)}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s .5s,visibility 0s 1.4s}
+#cakeBtn{background:none;border:0;padding:0;cursor:pointer;width:min(72vw,340px);border-radius:12px;color:inherit;-webkit-tap-highlight-color:transparent}
+#cakeBtn:focus-visible{outline:2px dashed var(--ink);outline-offset:8px}
+#cakeBtn svg{display:block;width:100%;height:auto;overflow:visible}
+.fl{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .5s calc(var(--k)*.14s)}
+.gl{opacity:0;transition:opacity .9s .2s}
+#intro.lit .fl{opacity:1;animation:flick .5s ease-in-out calc(var(--k)*.14s + .5s) infinite alternate}
+#intro.lit .gl{opacity:1}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.9,1.1)}}
+#hint{margin:0;font-size:1rem;opacity:.75;animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s}
+#intro.lit #hint{opacity:0;animation:none}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.w,.cat,.wall p,.nm,.fl,.gl{transition:none}#stars i,.eyes,.fl,#hint{animation:none}#intro.out{transition:none}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <button id="cakeBtn" type="button" aria-label="Light the candles">
+    <svg viewBox="0 0 200 190" aria-hidden="true">
+      <circle class="gl" cx="100" cy="62" r="78" fill="var(--glow)"/>
+      <ellipse cx="100" cy="176" rx="92" ry="9" fill="var(--wall)"/>
+      <rect x="30" y="100" width="140" height="70" rx="12" fill="#ffe3c9"/>
+      <rect x="30" y="100" width="140" height="22" rx="12" fill="#ff9fb8"/>
+      <g fill="#ff9fb8"><circle cx="44" cy="122" r="14"/><circle cx="72" cy="122" r="14"/><circle cx="100" cy="122" r="14"/><circle cx="128" cy="122" r="14"/><circle cx="156" cy="122" r="14"/></g>
+      <circle cx="56" cy="152" r="3" fill="#ff7a6b"/><circle cx="84" cy="160" r="3" fill="#6bb7ff"/><circle cx="114" cy="150" r="3" fill="#ffd23f"/><circle cx="142" cy="160" r="3" fill="#7fd6a8"/><circle cx="70" cy="142" r="3" fill="#c59bff"/><circle cx="130" cy="143" r="3" fill="#ff7a6b"/>
+      <g stroke="#5a4636" stroke-width="1.5" stroke-linecap="round"><path d="M56 72V66M78 72V66M100 72V66M122 72V66M144 72V66"/></g>
+      <rect x="52.5" y="72" width="7" height="30" rx="2" fill="#7fd6a8"/><rect x="74.5" y="72" width="7" height="30" rx="2" fill="#6bb7ff"/><rect x="96.5" y="72" width="7" height="30" rx="2" fill="#ffd23f"/><rect x="118.5" y="72" width="7" height="30" rx="2" fill="#ff7a6b"/><rect x="140.5" y="72" width="7" height="30" rx="2" fill="#c59bff"/>
+      <g class="fl" style="--k:0"><path d="M56 48C63 56 63 65 56 66C49 65 49 56 56 48Z" fill="#ff9f1c"/><path d="M56 57C59 60 59 64 56 65C53 64 53 60 56 57Z" fill="#fff0a8"/></g>
+      <g class="fl" style="--k:1"><path d="M78 48C85 56 85 65 78 66C71 65 71 56 78 48Z" fill="#ff9f1c"/><path d="M78 57C81 60 81 64 78 65C75 64 75 60 78 57Z" fill="#fff0a8"/></g>
+      <g class="fl" style="--k:2"><path d="M100 48C107 56 107 65 100 66C93 65 93 56 100 48Z" fill="#ff9f1c"/><path d="M100 57C103 60 103 64 100 65C97 64 97 60 100 57Z" fill="#fff0a8"/></g>
+      <g class="fl" style="--k:3"><path d="M122 48C129 56 129 65 122 66C115 65 115 56 122 48Z" fill="#ff9f1c"/><path d="M122 57C125 60 125 64 122 65C119 64 119 60 122 57Z" fill="#fff0a8"/></g>
+      <g class="fl" style="--k:4"><path d="M144 48C151 56 151 65 144 66C137 65 137 56 144 48Z" fill="#ff9f1c"/><path d="M144 57C147 60 147 64 144 65C141 64 141 60 144 57Z" fill="#fff0a8"/></g>
+    </svg>
+  </button>
+  <p id="hint">Tap to light the candles</p>
+</div>
+<div class="sky">
+  <div class="orb" aria-hidden="true"></div>
+  <div id="stars" aria-hidden="true"></div>
+  <h1><span class="w">Happy</span> <span class="w">birthday,</span><br><span class="w">Zaynab.</span></h1>
+</div>
+<div class="row" id="row"></div>
+<div class="wall">
+  <div class="names" id="names"></div>
+  <p>Titi’s allowance has been sent.</p>
+  <p>— Beamlak</p>
+</div>
+
+<script>
+const rnd=n=>Math.random()*n|0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* name, fur, outline, eye colour, size, rise delay */
+const cats=[
+ {n:'Bella',f:'var(--cat)',e:'#ffd23f',s:1,d:0},
+ {n:'Luna',f:'var(--cat)',e:'#ffc233',s:.97,d:.12},
+ {n:'Snow-white',f:'#fffaf2',o:'#b9a9cf',e:'#7fd6a8',s:1.02,d:.24},
+ {n:'Tuna',f:'var(--cat)',e:'#ffd23f',s:.92,d:.36},
+ {n:'Casper',f:'var(--cat)',e:'#ffe066',s:.95,d:.48},
+ {n:'Tofu',f:'var(--cat)',e:'#ffd23f',s:1.1,d:.6},
+ {n:'Titi',f:'#f0d7a8',o:'#c9a96a',e:'#6bb7ff',s:.7,d:.72}
+];
+const pairs=[];
+for(const c of cats){
+  const w=document.createElement('div');w.className='cat';w.style.setProperty('--s',c.s);w.style.setProperty('--d',c.d+'s');
+  w.innerHTML=`<svg viewBox="0 0 100 110" role="img" aria-label="${c.n}"><title>${c.n}</title>
+<g fill="${c.f}" stroke="${c.o||'none'}" stroke-width="1.5" stroke-linejoin="round">
+<path d="M74 102C98 102 100 72 90 62" fill="none" stroke="${c.f}" stroke-width="7" stroke-linecap="round"/>
+<path d="M22 104C20 70 32 54 50 54C68 54 80 70 78 104Z"/>
+<path d="M33 33L33 13L47 26ZM67 33L67 13L53 26Z"/>
+<ellipse cx="50" cy="42" rx="19" ry="16"/></g>
+<g class="eyes"><circle class="e" cx="43" cy="42" r="5" fill="${c.e}"/><circle class="e" cx="57" cy="42" r="5" fill="${c.e}"/>
+<circle class="p" cx="43" cy="42" r="2.5"/><circle class="p" cx="57" cy="42" r="2.5"/></g></svg>`;
+  document.getElementById('row').appendChild(w);
+  const nm=document.createElement('div');nm.className='nm';nm.style.setProperty('--s',c.s);nm.innerHTML='<span>'+c.n+'</span>';document.getElementById('names').appendChild(nm);
+  const e=w.querySelectorAll('.e'),p=w.querySelectorAll('.p');
+  e.forEach((el,i)=>pairs.push([el,p[i]]));
+}
+
+/* stars (only visible in the dark theme) */
+const st=document.getElementById('stars');
+for(let i=0;i<28;i++){const s=document.createElement('i');
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;animation-delay:${Math.random()*5}s`;st.appendChild(s)}
+
+/* eyes follow the pointer */
+let px=innerWidth/2,py=0,raf=0;
+function look(){raf=0;for(const [e,p] of pairs){const r=e.getBoundingClientRect();
+  const dx=px-(r.left+r.width/2),dy=py-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(2.3,d/40*2.3);
+  p.setAttribute('transform',`translate(${dx/d*m} ${dy/d*m})`)}}
+const move=e=>{px=e.clientX;py=e.clientY;raf||(raf=requestAnimationFrame(look))};
+addEventListener('pointermove',move);addEventListener('pointerdown',move);
+
+/* the one sequence: words, then cats rise */
+const words=[...document.querySelectorAll('.w')];
+const t=reduce?0:1;
+function begin(){
+  words.forEach((w,i)=>setTimeout(()=>w.classList.add('in'),t*(450+i*520)));
+  setTimeout(()=>{document.body.classList.add('go');setTimeout(look,t*1800)},t*(450+words.length*520+300));
+}
+
+/* intro: tap the cake, candles light, then the card begins */
+const intro=document.getElementById('intro');
+document.getElementById('cakeBtn').addEventListener('click',()=>{
+  if(intro.classList.contains('lit'))return;
+  intro.classList.add('lit');
+  setTimeout(()=>{intro.classList.add('out');begin()},t*1700);
+},{once:true});
+</script>
+</body>
+</html>
